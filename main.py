@@ -1,11 +1,15 @@
 # We are going to create an AI assistant that is local to us, and does not phone home.
 # Let's start with importing the libraries we need
-import tkinter as tk
-from tkinter import scrolledtext
-from llama_cpp import Llama
+import tkinter as tk  # This is the library that allows us to create a UI for our AI assistant
+from tkinter import (
+    scrolledtext,
+)  # This is the library that allows us to create a scrollable text area in our UI
+from llama_cpp import (
+    Llama,
+)  # This is the library that allows us to run LLaMA models locally on our machine
 
 # initialize language model
-
+# We are going to use the LLaMA model for our AI assistant.
 llm = Llama(
     model_path="Dolphin3.0-Llama3.1-8B_Q5_K_M.gguf",
     n_ctx=2048,  # This is context window size
@@ -77,8 +81,10 @@ chat_display = scrolledtext.ScrolledText(
     bd=0,
     relief="flat",
 )
-chat_display.config(state=tk.DISABLED)  # Make the chat display read-only
+
 chat_display.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky="nsew")
+# Make the chat display read-only to prevent user from editing it
+chat_display.config(state=tk.DISABLED)
 
 # Textbox for user input
 entry = tk.Entry(
