@@ -24,7 +24,9 @@ def send_message():
     entry.delete(0, tk.END)
 
     # Let's display user's message to the chat window
+    chat_display.config(state=tk.NORMAL)  # Make the chat display editable
     chat_display.insert(tk.END, f"User: {user_input}\n\n")
+    chat_display.config(state=tk.DISABLED)  # Make the chat display read-only again
 
     # Now let's send the user input to LLM
     # Then stuff the response into a variable called response
@@ -37,7 +39,9 @@ def send_message():
 
     # Now we got the response from our local LLM model
     # let's display it in our chat window
+    chat_display.config(state=tk.NORMAL)  # Make the chat display editable
     chat_display.insert(tk.END, f"Chippy : {response['choices'][0]['text']}\n\n\n")
+    chat_display.config(state=tk.DISABLED)  # Make the chat display read-only again
     chat_display.see(tk.END)
 
 
@@ -73,6 +77,7 @@ chat_display = scrolledtext.ScrolledText(
     bd=0,
     relief="flat",
 )
+chat_display.config(state=tk.DISABLED)  # Make the chat display read-only
 chat_display.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky="nsew")
 
 # Textbox for user input
