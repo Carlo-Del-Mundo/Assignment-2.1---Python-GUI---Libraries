@@ -49,6 +49,7 @@ def on_closing():
 root = tk.Tk()
 root.title("Chippy")  # Title for UI window
 root.geometry("800x800")  # Set the size of the window
+root.minsize(500, 500)  # Set the minimum size of the window
 
 root.grid_columnconfigure(0, weight=1)  # make our entry field responsive
 root.grid_columnconfigure(1, weight=0)  # send column not to expand
@@ -59,7 +60,16 @@ root.grid_rowconfigure(1, weight=0)  # input and buttons row not to expand
 
 # Chat display or text area for displaying conversation
 chat_display = scrolledtext.ScrolledText(
-    root, wrap=tk.WORD, height=20, bg="#1A1A1A", fg="#39FF14", font=("Courier", 12)
+    root,
+    wrap=tk.WORD,
+    height=20,
+    bg="#1A1A1A",
+    fg="#39FF14",
+    font=("Courier", 12),
+    highlightbackground="#008f11",
+    highlightthickness=0.5,
+    bd=0,
+    relief="flat",
 )
 chat_display.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky="nsew")
 
@@ -68,6 +78,10 @@ entry = tk.Entry(
     root,
     bg="#1A1A1A",
     fg="#39FF14",
+    highlightbackground="#008f11",
+    highlightthickness=0.5,
+    bd=0,
+    relief="flat",
 )
 entry.grid(row=1, column=0, padx=(10, 5), pady=10, sticky="ew")
 
